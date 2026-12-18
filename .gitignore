@@ -1,0 +1,7 @@
+# Informes reales: nunca al repo (contienen usuario, equipo y programas)
+Informe/
+*.html
+!docs/ejemplo-informe.html
+
+# Descargas y builds locales
+*.zip

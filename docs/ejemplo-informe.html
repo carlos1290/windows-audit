@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>windows-audit - Informe del sistema</title>
+<style>
+body { font-family: "Segoe UI", system-ui, Arial, sans-serif; background: #f4f5f7; color: #1c1e21; margin: 0; }
+main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+header { max-width: 1100px; margin: 0 auto; padding: 24px 16px 0 16px; }
+h1 { margin: 0 0 4px 0; font-size: 28px; }
+.sub { margin: 0 0 10px 0; color: #4a4f55; }
+.meta { margin: 0 0 10px 0; color: #4a4f55; font-size: 14px; }
+.chip { display: inline-block; background: #ffffff; border: 1px solid #d5d9de; border-radius: 16px; padding: 4px 12px; margin: 0 4px 4px 0; color: #1c1e21; text-decoration: none; font-size: 14px; }
+.aviso { background: #fff8e1; border-left: 4px solid #d9a400; padding: 10px 14px; border-radius: 4px; font-size: 14px; }
+section { background: #ffffff; border: 1px solid #dfe3e8; border-radius: 8px; padding: 16px 20px; margin: 16px 0; }
+h2 { margin: 0 0 12px 0; font-size: 20px; border-bottom: 2px solid #e5e8ec; padding-bottom: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { border-bottom: 1px solid #eceff2; padding: 7px 10px; text-align: left; vertical-align: top; }
+th { background: #eef1f4; position: sticky; top: 0; }
+tbody tr:nth-child(even) td { background: #fafbfc; }
+.etiqueta { width: 200px; font-weight: 600; color: #33373c; }
+.wrap { overflow-wrap: anywhere; }
+.num { text-align: right; white-space: nowrap; }
+.revisar { background: #fdf3c7; border: 1px solid #d9a400; color: #6b5200; border-radius: 10px; padding: 1px 8px; font-size: 12px; margin-left: 6px; white-space: nowrap; }
+.error { background: #fdecea; border-left: 4px solid #c0392b; padding: 10px 14px; border-radius: 4px; }
+.conteo { color: #4a4f55; font-size: 14px; margin: 0 0 10px 0; }
+footer { max-width: 1100px; margin: 0 auto; padding: 0 16px 24px 16px; color: #6a7076; font-size: 13px; }
+@media print { body { background: #ffffff; } section { box-shadow: none; } .chip { display: none; } }
+</style>
+</head>
+<body>
+<header>
+<h1>windows-audit</h1>
+<p class="sub">Reporte de solo lectura del sistema: inicio, servicios y programas.</p>
+<p class="meta">Version 0.1.0 (ejemplo con datos ficticios) &middot; Generado el 2026-12-18 01:24:40</p>
+<p><a class="chip" href="#resumen">Resumen</a> <a class="chip" href="#inicio">Inicio (4)</a> <a class="chip" href="#servicios">Servicios (8)</a> <a class="chip" href="#programas">Programas (6)</a></p>
+<p class="aviso">Este informe contiene nombres de usuario, equipo y programas instalados. Leelo antes de compartirlo: por ejemplo, borra tu nombre de usuario antes de pegarlo en un foro.</p>
+</header>
+<main>
+<section id="resumen">
+<h2>Resumen</h2>
+<table><tbody>
+<tr><td class="etiqueta">Windows</td><td>Windows 11 Pro (build 26200, 64 bits)</td></tr>
+<tr><td class="etiqueta">Equipo</td><td>PC-EJEMPLO</td></tr>
+<tr><td class="etiqueta">Usuario</td><td>usuario</td></tr>
+<tr><td class="etiqueta">CPU</td><td>Procesador ejemplo 3000 con 8 nucleos</td></tr>
+<tr><td class="etiqueta">RAM</td><td>16 GB total, 9.5 GB libre</td></tr>
+<tr><td class="etiqueta">Ultimo arranque</td><td>2026-12-18 09:12 (encendido hace 2d 3h 4m)</td></tr>
+<tr><td class="etiqueta">Disco C:</td><td>512 GB total, 210 GB libre</td></tr>
+</tbody></table>
+</section>
+<section id="inicio">
+<h2>Inicio (4)</h2>
+<table><thead><tr><th>Nombre</th><th>Comando o destino</th><th>Origen</th></tr></thead><tbody>
+<tr><td>EjemploApp</td><td class="wrap">&quot;C:\Programas\EjemploApp\ejemploapp.exe&quot; --inicio</td><td>HKCU Run</td></tr>
+<tr><td>SincronizadorEjemplo</td><td class="wrap">&quot;C:\Programas\SincronizadorEjemplo\sync.exe&quot; /minimizado</td><td>HKLM Run</td></tr>
+<tr><td>EditorEjemplo</td><td class="wrap">C:\Programas\EditorEjemplo\editor.exe</td><td>Carpeta Inicio (usuario)</td></tr>
+<tr><td>AntivirusEjemplo</td><td class="wrap">C:\Programas\AntivirusEjemplo\guard.exe</td><td>HKLM Run (32 bits)</td></tr>
+</tbody></table>
+</section>
+<section id="servicios">
+<h2>Servicios (8)</h2>
+<p class="conteo">4 corriendo &middot; 2 automaticos pero detenidos (marcados como <span class="revisar">revisar</span>)</p>
+<table><thead><tr><th>Nombre para mostrar</th><th>Nombre interno</th><th>Estado</th><th>Tipo de inicio</th><th>Cuenta</th></tr></thead><tbody>
+<tr><td>Servicio de ejemplo de actualización</td><td>EjemploUpdate</td><td>Running</td><td>Auto</td><td>LocalSystem</td></tr>
+<tr><td>Copia de seguridad de ejemplo</td><td>EjemploBackup</td><td>Stopped</td><td>Manual</td><td>LocalSystem</td></tr>
+<tr><td>Ejemplo de telemetría</td><td>EjemploTelemetry</td><td>Stopped <span class="revisar">revisar</span></td><td>Auto</td><td>NT AUTHORITY\Servicio de red</td></tr>
+<tr><td>Impresión de ejemplo</td><td>EjemploSpool</td><td>Running</td><td>Auto</td><td>LocalSystem</td></tr>
+<tr><td>Red de ejemplo</td><td>EjemploNet</td><td>Running</td><td>Manual</td><td>NT AUTHORITY\Servicio local</td></tr>
+<tr><td>Audio de ejemplo</td><td>EjemploAudio</td><td>Disabled</td><td>Manual</td><td>LocalSystem</td></tr>
+<tr><td>Sincronización de ejemplo</td><td>EjemploSync</td><td>Stopped <span class="revisar">revisar</span></td><td>Auto</td><td>LocalSystem</td></tr>
+<tr><td>Reloj de ejemplo</td><td>EjemploTime</td><td>Running</td><td>Auto</td><td>NT AUTHORITY\Servicio local</td></tr>
+</tbody></table>
+</section>
+<section id="programas">
+<h2>Programas (6)</h2>
+<table><thead><tr><th>Nombre</th><th>Editor</th><th>Version</th><th>Instalado</th><th class="num">Tamano (MB)</th></tr></thead><tbody>
+<tr><td>EjemploApp</td><td>Ejemplo S.A.</td><td>2.4.1</td><td>2026-12-01</td><td class="num">184.5</td></tr>
+<tr><td>Editor de Texto Ejemplo</td><td>Software Ejemplo</td><td>7.0</td><td>2026-11-15</td><td class="num">512</td></tr>
+<tr><td>Navegador Ejemplo</td><td>Navegador Ejemplo S.L.</td><td>120.0.1</td><td>2026-12-10</td><td class="num">976.2</td></tr>
+<tr><td>Herramienta de compresión ejemplo</td><td>EjemploCompression</td><td>4.60</td><td></td><td class="num"></td></tr>
+<tr><td>Reproductor Ejemplo</td><td>Media Ejemplo</td><td>3.0.20</td><td>2026-10-05</td><td class="num">88.4</td></tr>
+<tr><td>Paquete ofimático Ejemplo</td><td>Oficina Ejemplo</td><td>2024</td><td>2024-12-01</td><td class="num">2048</td></tr>
+</tbody></table>
+</section>
+</main>
+<footer>windows-audit 0.1.0 (ejemplo con datos ficticios) &middot; Solo lectura: este informe no modifico nada del sistema. Generado localmente, sin conexion.</footer>
+</body>
+</html>
+

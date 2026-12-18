@@ -1,0 +1,26 @@
+# Lista de chequeo previa a publicar (v0.1.0)
+
+Marcada el 2026-12-18 durante la Fase 3. Estados honestos: ✅ hecho y
+verificado / ⏳ pendiente (con dónde se resuelve).
+
+| # | Chequeo | Estado | Evidencia |
+|---|---|---|---|
+| 1 | Corre sin administrador en Windows 10 y/o 11 | ✅ / ⏳ | Corre sin elevar en Windows 11 (sesión no elevada). Pendiente: una corrida en Windows 10 u otra máquina (cuando haya acceso). |
+| 2 | Sin internet se ve completo (grep: ningún `http` externo) | ✅ | Grep sobre el informe: sin `http`, sin `url(`, sin `src=`. CSS inline, sin JS. |
+| 3 | Cero escrituras fuera de `Informe\` | ✅ | Revisión del código: los únicos comandos de escritura son `New-Item`/`Set-Content` sobre `Informe\` y abrir el informe. Todo lo demás es `Get-*`. |
+| 4 | Cero nombres vacíos en Programas; sin duplicados 64/32 bits | ✅ | Fase 1: 33 programas (= registro con nombre y sin `SystemComponent`), deduplicados por nombre+editor+versión. |
+| 5 | Un nombre con `<script>` no rompe el HTML | ✅ | Prueba sintética 2026-12-18 sobre la función real: `<script>alert("x")</script> & listo` → `&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; listo`. Y comillas reales escapadas en informes reales. |
+| 6 | Si una fuente falla, esa sección lo dice y el informe igual se genera | ✅ | Fase 2: falla simulada en `Get-Programas` (copia temporal). Informe generado con error solo en esa sección. |
+| 7 | Tarda menos de ~15 s | ✅ | Medido: 2,8 s en carpeta limpia; 5–14 s según carga de la máquina (la mayor parte es la consulta CIM de servicios). |
+| 8 | El ejemplo del repo es 100 % ficticio | ✅ | `docs/ejemplo-informe.html` generado con la plantilla real pero datos inventados (PC-EJEMPLO, usuario, Procesador ejemplo 3000…). Grep sin datos reales (`carlo`, `ASUSCDG014`, `i3-N305`, `Discord` ausentes). Etiquetado "ejemplo con datos ficticios" en cabecera y pie. |
+| 9 | `Informe\` real en `.gitignore`, ningún informe verdadero en el repo | ✅ | `git check-ignore`: los informes reales matchean `Informe/`; `docs/ejemplo-informe.html` tiene excepción explícita y `docs/` aparece como commiteable en `git status`. |
+| 10 | Una persona nueva puede usarlo solo con el README | ✅ | Prueba en carpeta limpia con solo `.ps1` + `.bat` + `README.md` + `LICENSE`: doble clic (equivalente `-NoAbrir`) generó el informe ahí mismo en 2,8 s. |
+| 11 | Captura para el README | ✅ | `docs/captura-informe.png`, captura de página completa del informe de ejemplo. |
+
+## Pendiente para la Fase 4 (publicación)
+
+- [ ] Contraste visual rápido contra Administrador de tareas → Inicio, `services.msc` y Programas y características (viene de la Fase 1; los conteos ya fueron cruzados por registro/CIM).
+- [ ] Primer commit y repo público en GitHub.
+- [ ] Release `v0.1.0`: zip con `.ps1` + `.bat` + `README.md` (o `.txt`) + `LICENSE`, SHA-256 publicado y comando de verificación en el README.
+- [ ] Nota en la release sobre SmartScreen (sin firma de código; por eso el `.ps1` es legible y el hash está publicado).
+- [ ] Si hay acceso a otra máquina/VM: la corrida de Windows 10 del ítem 1.
