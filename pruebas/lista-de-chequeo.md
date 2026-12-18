@@ -20,7 +20,7 @@ verificado / ⏳ pendiente (con dónde se resuelve).
 ## Pendiente para la Fase 4 (publicación)
 
 - [ ] Contraste visual rápido contra Administrador de tareas → Inicio, `services.msc` y Programas y características (viene de la Fase 1; los conteos ya fueron cruzados por registro/CIM).
-- [ ] Primer commit y repo público en GitHub.
-- [ ] Release `v0.1.0`: zip con `.ps1` + `.bat` + `README.md` (o `.txt`) + `LICENSE`, SHA-256 publicado y comando de verificación en el README.
-- [ ] Nota en la release sobre SmartScreen (sin firma de código; por eso el `.ps1` es legible y el hash está publicado).
+- [x] Primer commit (`14c536f`) y repo público: https://github.com/carlos1290/windows-audit
+- [x] Release `v0.1.0` publicada (2026-12-18): https://github.com/carlos1290/windows-audit/releases/tag/v0.1.0 — zip con `.ps1` + `.bat` + `README.md` + `LICENSE`, SHA-256 `82F840F9…BB7DE23` en la descripción y comando de verificación en el README. Verificado descargándolo en carpeta limpia: hash idéntico e informe generado en 2,7 s.
+- [x] Nota en la release sobre la falta de firma de código (sin firma; por eso el `.ps1` es legible y el hash está publicado).
 - [ ] Si hay acceso a otra máquina/VM: la corrida de Windows 10 del ítem 1.

@@ -3,7 +3,7 @@
 > **Reporte de solo lectura del sistema: inicio, servicios y programas.**
 > Doble clic. Sin administrador. Sin modificar nada. Un informe HTML en tu carpeta.
 
-- **Estado:** Fase 3 (pulido público) terminada — versión `0.1.0` en el código, ejemplo ficticio y captura en `docs/`, lista de chequeo en `pruebas/` y repo git local inicializado (`Informe\` verificado como ignorado). Sigue la Fase 4 (publicación).
+- **Estado:** v0.1.0 **publicada** — repo público en https://github.com/carlos1290/windows-audit y release en https://github.com/carlos1290/windows-audit/releases/tag/v0.1.0 (zip + SHA-256), verificado descargando el zip en carpeta limpia. Pendientes menores: corrida en Windows 10 y contraste visual con las GUIs (ver checklist en `pruebas/`); el backlog v0.2 sigue abierto (§10).
 - **Tipo:** proyecto personal y público (repo + release descargable).
 - **Modelo:** MiRed — una sola promesa clara: *"no te pide nada raro,
   tus datos no salen de tu equipo y tú mandas"*.
@@ -220,12 +220,15 @@ versión `0.1.0` visible en el informe, `LICENSE` definitivo.
 - Criterio de salida: otra persona puede seguir el README sin preguntar nada.
   - Verificado el 2026-12-18 con la mejor aproximación posible: carpeta limpia con solo los archivos de la release (`.ps1`, `.bat`, `README.md`, `LICENSE`) generando su informe en 2,8 s. La prueba con una persona/máquina distinta queda para la Fase 4.
 
-### Fase 4 — Publicación v0.1.0 (media sesión)
+### Fase 4 — Publicación v0.1.0 (media sesión) ✅ HECHA
 Repo público en GitHub → Release con zip (`windows-audit-v0.1.0.zip`:
 `.ps1` + `.bat` + `README.txt`/`LICENSE`) → publicar SHA-256 y el comando
 para verificarlo.
+- [x] Repo público: https://github.com/carlos1290/windows-audit (commit inicial `14c536f`).
+- [x] Release [v0.1.0](https://github.com/carlos1290/windows-audit/releases/tag/v0.1.0) con `windows-audit-v0.1.0.zip` (`.ps1`, `.bat`, `README.md`, `LICENSE` — el README va como `.md`) y su SHA-256 en la descripción: `82F840F95CFE5BC148E27469EB94CE00A4B5C1729EFDB0BAF215C59EBBB7DE23`. La nota de la release incluye cómo verificarlo, la advertencia de privacidad y la nota sobre la falta de firma de código.
 - Criterio de salida: descargar el zip en una carpeta limpia, doble clic,
   informe generado. Nada más que eso.
+  - Verificado el 2026-12-18: zip descargado desde la release pública a una carpeta limpia, hash descargado idéntico al publicado, programa ejecutado ahí y informe generado en 2,7 s con "Version 0.1.0" en la cabecera. (El doble clic como gesto no se automatizó; se ejecutó el mismo `.ps1` que lanza el `.bat`, ya probado en la Fase 1.)
 
 ### v0.2 (backlog, no prometer fecha)
 - Exportar también a JSON (flag `-Json`) para comparar informes.
