@@ -24,3 +24,12 @@ verificado / ⏳ pendiente (con dónde se resuelve).
 - [x] Release `v0.1.0` publicada (2026-12-18): https://github.com/carlos1290/windows-audit/releases/tag/v0.1.0 — zip con `.ps1` + `.bat` + `README.md` + `LICENSE`, SHA-256 `82F840F9…BB7DE23` en la descripción y comando de verificación en el README. Verificado descargándolo en carpeta limpia: hash idéntico e informe generado en 2,7 s.
 - [x] Nota en la release sobre la falta de firma de código (sin firma; por eso el `.ps1` es legible y el hash está publicado).
 - [ ] Si hay acceso a otra máquina/VM: la corrida de Windows 10 del ítem 1.
+
+## Chequeos de la v0.2.0 (2026-12-19)
+
+- [x] `-Json` genera un JSON válido (herramienta, versión, resumen con discos, inicio, servicios, programas y errores por sección) con el mismo nombre base que el HTML.
+- [x] Comparación entre dos archivos sintéticos: diff exacto en las 8 categorías (programa nuevo/quitado/actualizado, inicio nuevo/quitado, servicio nuevo y servicio con cambio de estado y de tipo de inicio), en consola y en el HTML generado.
+- [x] Comparación del sistema actual contra un JSON recién generado: 0 cambios en programas e inicio (sin falsos positivos).
+- [x] `-Anonimizar`: ni el usuario ni el equipo reales aparecen en el HTML ni en el JSON generados (reemplazados por `USUARIO`/`EQUIPO`, también dentro de rutas), sin errores de propiedades de solo lectura.
+- [x] Regresión: corrida normal y `-SoloConsola` siguen funcionando como en la v0.1.0.
+- [x] Release v0.2.0: zip descargado desde GitHub en carpeta limpia, SHA-256 idéntico al publicado (`1DFBC02E…DADBF6`), JSON generado y comparación posterior sin diferencias.

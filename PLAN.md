@@ -3,7 +3,7 @@
 > **Reporte de solo lectura del sistema: inicio, servicios y programas.**
 > Doble clic. Sin administrador. Sin modificar nada. Un informe HTML en tu carpeta.
 
-- **Estado:** v0.1.0 **publicada** — repo público en https://github.com/carlos1290/windows-audit y release en https://github.com/carlos1290/windows-audit/releases/tag/v0.1.0 (zip + SHA-256), verificado descargando el zip en carpeta limpia. Pendientes menores: corrida en Windows 10 y contraste visual con las GUIs (ver checklist en `pruebas/`); el backlog v0.2 sigue abierto (§10).
+- **Estado:** v0.2.0 **publicada** — repo público en https://github.com/carlos1290/windows-audit y release en https://github.com/carlos1290/windows-audit/releases/tag/v0.2.0 (zip + SHA-256 `1DFBC02E…DADBF6`), verificado descargando el zip en carpeta limpia (hash idéntico, JSON generado y comparación sin diferencias falsas). Pendientes menores: corrida en Windows 10 y contraste visual con las GUIs (ver checklist en `pruebas/`); el backlog abierto es ahora la v0.3 (§10).
 - **Tipo:** proyecto personal y público (repo + release descargable).
 - **Modelo:** MiRed — una sola promesa clara: *"no te pide nada raro,
   tus datos no salen de tu equipo y tú mandas"*.
@@ -230,13 +230,16 @@ para verificarlo.
   informe generado. Nada más que eso.
   - Verificado el 2026-12-18: zip descargado desde la release pública a una carpeta limpia, hash descargado idéntico al publicado, programa ejecutado ahí y informe generado en 2,7 s con "Version 0.1.0" en la cabecera. (El doble clic como gesto no se automatizó; se ejecutó el mismo `.ps1` que lanza el `.bat`, ya probado en la Fase 1.)
 
-### v0.2 (backlog, no prometer fecha)
-- Exportar también a JSON (flag `-Json`) para comparar informes.
-- **Comparar dos informes**: qué se instaló/activó entre ayer y hoy
-  (la función que vuelve útil a la herramienta).
-- Tareas programadas completas y conductores (drivers) firmados.
-- Modo `-Anonimizar`: reemplaza usuario/equipo por `USUARIO`/`EQUIPO`
-  para compartir informes en issues públicos.
+### v0.2 — Comparación entre informes ✅ HECHA (publicada como v0.2.0)
+- [x] Exportar también a JSON (flag `-Json`): mismo nombre base que el HTML, con resumen, las tres secciones y los errores por sección.
+- [x] **Comparar dos informes**: qué se instaló/activó entre ayer y hoy.
+  `-Comparar <ayer.json>` compara el sistema actual contra ese archivo (y guarda el JSON nuevo); `-Comparar <antes.json>,<despues.json>` (sin espacio tras la coma) compara dos guardados sin leer el sistema. Detecta programas nuevos/quitados/actualizados (por versión), ítems de inicio nuevos/quitados y servicios nuevos/quitados o con cambios de estado/tipo de inicio. Sección «Cambios» en el HTML y resumen por consola.
+- [x] Modo `-Anonimizar`: reemplaza usuario/equipo por `USUARIO`/`EQUIPO` —también dentro de las rutas— en consola, HTML y JSON, para compartir informes en issues públicos.
+- Verificado el 2026-12-19: JSON válido contra la estructura esperada; comparación sintética con el diff exacto en las 8 categorías; comparación contra el sistema actual sin falsos positivos en programas/inicio (1 servicio detectado arrancando entre corridas); anonimizado sin el usuario ni el equipo reales en HTML/JSON y sin errores (los servicios se proyectan a objetos propios porque las instancias CIM son de solo lectura); zip de la release descargado en carpeta limpia con hash idéntico, JSON generado y comparación posterior sin diferencias. Detalle de uso: para comparar, ambos informes deben generarse con el mismo criterio (ambos anonimizados o ambos sin anonimizar).
+
+### v0.3 (backlog, no prometer fecha)
+- Tareas programadas completas y conductores (drivers) firmados. Quedaron fuera de la v0.2 para mantener un alcance coherente: comparar lo que la v0.1 ya recolectaba.
+- Deuda de pruebas de la checklist: corrida en Windows 10 u otra máquina y contraste visual contra Administrador de tareas, `services.msc` y Programas y características.
 
 ## 11. Lista de chequeo antes de publicar
 
