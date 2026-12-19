@@ -85,6 +85,15 @@ Get-FileHash .\windows-audit-v0.2.0.zip -Algorithm SHA256
 Ver [PLAN.md](PLAN.md): alcance, decisiones, roadmap por fases y lista
 de chequeo previa a publicar.
 
+## Objetivos a futuro
+
+Estas son las mejoras previstas, sin fecha. Cada tarea vive como issue:
+
+- [#3 Agregar tareas programadas completas y drivers firmados](https://github.com/carlos1290/windows-audit/issues/3)
+- [#5 Correr la lista de chequeo en Windows 10 y contrastar con las pantallas de Windows](https://github.com/carlos1290/windows-audit/issues/5)
+
+La v0.2.0 ya incluye la exportación JSON, la comparación entre informes y el modo anonimizado.
+
 ## Licencia
 
 MIT — ver [LICENSE](LICENSE).
