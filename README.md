@@ -4,7 +4,7 @@
 
 Doble clic. Sin administrador. Sin modificar nada. Un informe HTML en tu carpeta.
 
-> Estado: v0.1.0 publicada en [Releases](https://github.com/carlos1290/windows-audit/releases/tag/v0.1.0). Fases 1 a 4 terminadas (ver [PLAN.md](PLAN.md)).
+> Estado: v0.2.0 publicada en [Releases](https://github.com/carlos1290/windows-audit/releases/tag/v0.2.0). Ver el plan y el historial en [PLAN.md](PLAN.md).
 
 ## Qué hace
 
@@ -39,8 +39,25 @@ ficticios, generados con la misma plantilla que un informe real.
 3. Se abre el informe en el navegador
    (`Informe\windows-audit-AAAA-MM-DD-HHMMSS.html`).
 
-Opciones: `powershell -File .\windows-audit.ps1 -NoAbrir` genera el
-informe sin abrir el navegador; `-SoloConsola` solo imprime por consola.
+Opciones (por consola, con `powershell -File .\windows-audit.ps1`):
+
+- `-NoAbrir`: genera el informe sin abrir el navegador.
+- `-SoloConsola`: solo imprime por consola, sin generar archivos.
+- `-Json`: además del HTML, guarda el informe en JSON con el mismo nombre
+  (`Informe\windows-audit-AAAA-MM-DD-HHMMSS.json`), para comparar después.
+- `-Anonimizar`: reemplaza tu usuario y el nombre del equipo por `USUARIO`
+  y `EQUIPO` (también dentro de las rutas) en consola, HTML y JSON. Úsalo
+  antes de compartir un informe en un foro o un issue.
+- `-Comparar <informe.json>`: compara el sistema **actual** contra un JSON
+  guardado antes. El informe muestra una sección **Cambios** (programas
+  nuevos, quitados y actualizados; ítems de inicio nuevos y quitados;
+  servicios nuevos, quitados y con cambios de estado o de tipo de inicio)
+  y guarda automáticamente el JSON nuevo para la próxima comparación.
+- `-Comparar <antes.json>,<despues.json>` (sin espacio tras la coma):
+  compara dos JSON ya guardados, sin leer el sistema actual.
+
+Para comparar, generá ambos informes con el mismo criterio: ambos
+anonimizados o ambos sin anonimizar.
 
 Requisitos: Windows 10 u 11 (PowerShell 5.1 ya viene incluido). Nada más.
 
@@ -54,13 +71,13 @@ comandos de lectura.
 
 ## Descarga y verificación
 
-La descarga oficial es `windows-audit-v0.1.0.zip` de la
-[release v0.1.0](https://github.com/carlos1290/windows-audit/releases/tag/v0.1.0).
+La descarga oficial es `windows-audit-v0.2.0.zip` de la
+[release v0.2.0](https://github.com/carlos1290/windows-audit/releases/tag/v0.2.0).
 En la descripción de la release está su SHA-256: comparalo con el de tu
 archivo para comprobar que es el publicado:
 
 ```powershell
-Get-FileHash .\windows-audit-v0.1.0.zip -Algorithm SHA256
+Get-FileHash .\windows-audit-v0.2.0.zip -Algorithm SHA256
 ```
 
 ## Desarrollo
